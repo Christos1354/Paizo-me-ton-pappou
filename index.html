@@ -523,6 +523,10 @@ html,body{height:100%;height:100dvh}
 
 /* ---------- Κινητό: η ερώτηση σε δική της γραμμή + περιθώριο για την μπάρα του iPhone — 14-12-2026 ---------- */
 .screen{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* η ερώτηση πάντα κάτω από τα κουμπιά, σε κάθε οθόνη */
+#game .bar{flex-wrap:wrap;justify-content:center;row-gap:6px}
+#game #q{order:10;flex:1 1 100%;width:100%;padding:2px 6px 0}
+#game #diff{margin-left:auto}
 @media (orientation:portrait){
 #game .bar{flex-wrap:wrap;justify-content:center;row-gap:6px}
 #game #q{order:10;flex:1 1 100%;width:100%;font-size:7vw;font-size:clamp(24px,7vw,46px);padding:2px 6px 0}
@@ -538,6 +542,9 @@ html,body{height:100%;height:100dvh}
 #diff{min-width:0;font-size:15px;letter-spacing:1px}
 #stars{font-size:22px;min-width:0;white-space:nowrap}
 #fsBtn{display:none}
+#game #q{font-size:6.4vh;font-size:clamp(18px,6.4vh,30px)}
+#game #q.long{font-size:5.4vh;font-size:clamp(16px,5.4vh,26px)}
+#game .bar{row-gap:2px;padding:4px 10px}
 .opt.txt{font-size:min(7vh,3.4vw);max-width:min(90vh,36vw)}
 .opt{font-size:min(11vh,6vw)}
 .capital{font-size:min(11vh,7vw)}
@@ -568,7 +575,7 @@ html,body{height:100%;height:100dvh}
     <button class="lvBtn" data-l="4"><span class="lic">🦅</span>Πρωταθλητές <span class="age">9-10</span></button>
   </div>
   <div class="tiles" id="tiles"></div>
-  <div class="ver">Έκδοση 6 · 14-12-2026 · Christos S Magides</div>
+  <div class="ver">Έκδοση 7 · 14-12-2026 · Christos S Magides</div>
 </div>
 
 <!-- ===== ΠΑΙΧΝΙΔΙ ===== -->
