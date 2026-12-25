@@ -576,7 +576,7 @@ html,body{height:100%;height:100dvh}
     <button class="lvBtn" data-l="4"><span class="lic">🦅</span>Πρωταθλητές <span class="age">9-10</span></button>
   </div>
   <div class="tiles" id="tiles"></div>
-  <div class="ver">Έκδοση 8 · 15-12-2026 · Christos S Magides</div>
+  <div class="ver">Έκδοση 9 · 25-12-2026 · Χρίστος</div>
 </div>
 
 <!-- ===== ΠΑΙΧΝΙΔΙ ===== -->
@@ -763,11 +763,26 @@ let rescanned=false;
 document.addEventListener('pointerdown',()=>{if(!rescanned){rescanned=true;if(!VOICE.praise.length)scanFiles()}},true);
 
 /* ---------- Ρυθμίσεις ---------- */
-let kid='Ελένη';try{const s=localStorage.getItem('kidName');if(s!==null)kid=s}catch(e){}
+let kid='',protiFora=true;try{const s=localStorage.getItem('kidName');if(s!==null){kid=s;protiFora=false}}catch(e){}
 let voiceOn=true;
 function setTitle(){$('#title').textContent=kid?`Γεια σου, ${kid}! 🧸`:'Παίζουμε μαζί! 🧸'}
 setTitle();
-$('#nameBtn').onclick=()=>{const v=prompt('Πώς λένε το παιδί;',kid);if(v!==null){kid=v.trim();try{localStorage.setItem('kidName',kid)}catch(e){}setTitle();if(kid)say('Γεια σου '+kid+'!')}};
+/* 25-12-2026: ρωτά το όνομα την πρώτη φορά και το θυμάται μόνο αυτή η συσκευή */
+function rotaOnoma(){
+  if($('#onomaK'))return;
+  const d=document.createElement('div');d.id='onomaK';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','onomaT');
+  d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(40,25,70,.72);display:flex;padding:16px;overflow:auto';
+  d.innerHTML='<form style="margin:auto;background:#fff;color:#3b2a5c;border-radius:28px;padding:24px 22px;width:100%;max-width:430px;text-align:center;font-family:inherit"><div style="font-size:58px;line-height:1">🧸</div><label id="onomaT" for="onomaI" style="display:block;font-size:30px;font-weight:800;margin:8px 0 14px">Πώς σε λένε;</label><input id="onomaI" maxlength="20" autocomplete="off" autocapitalize="words" style="width:100%;box-sizing:border-box;font-size:28px;padding:12px;text-align:center;border:4px solid #b79bea;border-radius:18px;color:#3b2a5c;background:#fff;user-select:text;-webkit-user-select:text"><button type="submit" style="width:100%;margin-top:14px;font-size:27px;font-weight:800;padding:14px;border:0;border-radius:18px;background:#2e8b57;color:#fff;font-family:inherit">Πάμε να παίξουμε!</button><button type="button" id="onomaX" style="margin-top:10px;font-size:20px;padding:12px;border:0;background:none;color:#5b4a80;text-decoration:underline;font-family:inherit">Παίζω χωρίς όνομα</button></form>';
+  const telos=v=>{kid=v.trim();protiFora=false;try{localStorage.setItem('kidName',kid)}catch(e){}setTitle();d.remove();if(kid)say('Γεια σου '+kid+'!')};
+  document.body.appendChild(d);
+  const i=$('#onomaI');i.value=kid;
+  ['keydown','keyup','keypress'].forEach(n=>d.addEventListener(n,e=>e.stopPropagation()));
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();telos(i.value)};
+  $('#onomaX').onclick=()=>telos('');
+  i.focus();
+}
+$('#nameBtn').onclick=rotaOnoma;
+if(protiFora)rotaOnoma();
 $('#voiceBtn').onclick=()=>{voiceOn=!voiceOn;$('#voiceBtn').textContent=voiceOn?'🔊':'🔇';if(voiceOn)say('Γεια σου!');else if('speechSynthesis' in window)speechSynthesis.cancel()};
 $('#fsBtn').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}};
 $('#famPappous').onclick=()=>{replay($('#famPappous'),'bounce');if(!playOwn(VOICE.pappous))say('Ο παππούς!')};
